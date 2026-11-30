@@ -36,3 +36,14 @@
   </main>
   <script>
     let duration = 25 * 60, remaining = duration, timer = null;
+    const clock = document.getElementById('clock');
+    const toggle = document.getElementById('toggle');
+    const doneEl = document.getElementById('done');
+    let done = Number(localStorage.getItem('fsd_done') || 0);
+    doneEl.textContent = String(done);
+    const draw = () => {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      clock.textContent = m + ':' + s;
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } toggle.textContent = 'Start'; };
