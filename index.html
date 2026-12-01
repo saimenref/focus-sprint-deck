@@ -47,3 +47,30 @@
       clock.textContent = m + ':' + s;
     };
     const stop = () => { if (timer) { clearInterval(timer); timer = null; } toggle.textContent = 'Start'; };
+    const startOrPause = () => {
+      if (timer) { stop(); return; }
+      toggle.textContent = 'Pause';
+      timer = setInterval(() => {
+        if (remaining > 0) { remaining--; draw(); }
+        else { stop(); done++; localStorage.setItem('fsd_done', String(done)); doneEl.textContent = String(done); }
+      }, 1000);
+    };
+    toggle.onclick = startOrPause;
+    document.getElementById('reset').onclick = () => { stop(); remaining = duration; draw(); };
+    document.querySelectorAll('.modes button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.modes button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        stop();
+        duration = Number(btn.dataset.mins) * 60;
+        remaining = duration;
+        draw();
+      };
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); startOrPause(); }
+      if (e.key.toLowerCase() === 'r') { stop(); remaining = duration; draw(); }
+    });
+  </script>
+</body>
+</html>
