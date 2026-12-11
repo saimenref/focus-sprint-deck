@@ -9,17 +9,50 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Ccircle cx='32' cy='34' r='19' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cpath d='M32 34V21M32 34l9 6' fill='none' stroke='%23f8fafc' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='25' y='8' width='14' height='5' rx='2.5' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <style>
     :root { color-scheme: dark; }
-    body { font-family: system-ui, -apple-system, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #090d16; color: #f8fafc; }
-    .panel { width: min(92vw, 420px); padding: 2rem; border-radius: 1.25rem; background: #111827; border: 1px solid #1f2937; text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,.45); }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+      background: radial-gradient(circle at 50% 0%, #14213d 0%, #090d16 65%);
+      color: #f8fafc;
+    }
+    .panel {
+      width: min(92vw, 440px);
+      padding: 2rem;
+      border-radius: 1.25rem;
+      background: #111827;
+      border: 1px solid #1f2937;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .45);
+    }
+    h1 { margin: 0 0 1.25rem; font-size: 1.05rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
     .modes { display: flex; justify-content: center; gap: .5rem; margin-bottom: 1.25rem; }
-    .modes button { background: #1f2937; color: #cbd5e1; border: 1px solid #334155; padding: .4rem .8rem; border-radius: .5rem; cursor: pointer; font-size: .85rem; }
+    .modes button {
+      background: #1f2937;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: .4rem .8rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      font-size: .85rem;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .modes button:hover { border-color: #38bdf8; }
     .modes button.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    #clock { font-size: 4.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em; margin: .75rem 0 1.25rem; }
+    #clock { font-size: 4.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em; margin: .75rem 0 1rem; }
+    .progress { height: 6px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-bottom: 1.25rem; }
+    #progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width .25s linear; }
     .actions { display: flex; justify-content: center; gap: .75rem; }
     .actions button { padding: .65rem 1.4rem; border-radius: .6rem; border: 0; cursor: pointer; font-weight: 600; font-size: .95rem; }
     .primary { background: #38bdf8; color: #090d16; }
     .secondary { background: #1e293b; color: #e2e8f0; }
-    .meta { margin-top: 1.25rem; font-size: .82rem; color: #94a3b8; }
+    .meta { margin-top: 1.25rem; font-size: .82rem; color: #94a3b8; line-height: 1.7; }
+    .meta strong { color: #f8fafc; }
+    kbd { background: #1e293b; border: 1px solid #334155; border-radius: .3rem; padding: .05rem .35rem; font: inherit; font-size: .78rem; color: #e2e8f0; }
   </style>
 </head>
 <body>
