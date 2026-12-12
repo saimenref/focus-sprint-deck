@@ -57,18 +57,22 @@
 </head>
 <body>
   <main class="panel">
-    <h1>focus-sprint-deck</h1>
-    <div class="modes">
-      <button class="active" data-mins="25">Focus 25m</button>
-      <button data-mins="5">Break 5m</button>
-      <button data-mins="15">Long 15m</button>
+    <h1>FocusSprintDeck</h1>
+    <div class="modes" role="group" aria-label="Sprint modes">
+      <button class="active" data-mins="25" aria-pressed="true">Focus 25m</button>
+      <button data-mins="5" aria-pressed="false">Break 5m</button>
+      <button data-mins="15" aria-pressed="false">Long 15m</button>
     </div>
-    <div id="clock">25:00</div>
+    <div id="clock" aria-live="polite" role="timer">25:00</div>
+    <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
     <div class="actions">
-      <button class="primary" id="toggle">Start</button>
+      <button class="primary" id="toggle" aria-pressed="false">Start</button>
       <button class="secondary" id="reset">Reset</button>
     </div>
-    <div class="meta">Completed sprints: <strong id="done">0</strong> · Space: Start/Pause · R: Reset</div>
+    <div class="meta">
+      Completed sprints: <strong id="done">0</strong><br />
+      <kbd>Space</kbd> Start/Pause · <kbd>R</kbd> Reset · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Modes
+    </div>
   </main>
   <script>
     let duration = 25 * 60, remaining = duration, timer = null;
