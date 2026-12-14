@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to FocusSprintDeck are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-14
+
+### Added
+- Single-file browser application (`index.html`) with a dark, distraction-free sprint panel.
+- Three sprint presets: Focus (25 min), Break (5 min), and Long Break (15 min).
+- Start/Pause and Reset controls with live countdown, progress indicator, and tab title time display.
+- Keyboard shortcuts: `Space` to start/pause, `R` to reset, `1`/`2`/`3` to switch modes.
+- Local completed-sprint counter backed by `localStorage` (`fsd_done`).
+- Vector logo and UI preview (`assets/logo.svg`, `assets/preview.svg`).
+- Showcase `README.md`, MIT `LICENSE`, and this changelog.
+- Zero-dependency unit test suite (`node --test`) that executes the shipped inline script against a DOM/timer harness.
+
+### Changed
+- Added accessible labels, `aria-live` timer announcements, `aria-pressed` state, and keyboard hint legend.
+- Hardened `localStorage` access for private-browsing environments and guarded against duplicate intervals.
+
+[1.0.0]: https://github.com/saimenref/focus-sprint-deck/releases/tag/v1.0.0
