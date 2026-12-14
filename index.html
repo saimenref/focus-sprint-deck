@@ -75,42 +75,99 @@
     </div>
   </main>
   <script>
-    let duration = 25 * 60, remaining = duration, timer = null;
-    const clock = document.getElementById('clock');
-    const toggle = document.getElementById('toggle');
-    const doneEl = document.getElementById('done');
-    let done = Number(localStorage.getItem('fsd_done') || 0);
-    doneEl.textContent = String(done);
-    const draw = () => {
-      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
-      const s = String(remaining % 60).padStart(2, '0');
-      clock.textContent = m + ':' + s;
-    };
-    const stop = () => { if (timer) { clearInterval(timer); timer = null; } toggle.textContent = 'Start'; };
-    const startOrPause = () => {
-      if (timer) { stop(); return; }
-      toggle.textContent = 'Pause';
-      timer = setInterval(() => {
-        if (remaining > 0) { remaining--; draw(); }
-        else { stop(); done++; localStorage.setItem('fsd_done', String(done)); doneEl.textContent = String(done); }
-      }, 1000);
-    };
-    toggle.onclick = startOrPause;
-    document.getElementById('reset').onclick = () => { stop(); remaining = duration; draw(); };
-    document.querySelectorAll('.modes button').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.modes button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+    (() => {
+      const storageKey = 'fsd_done';
+      const modes = Array.from(document.querySelectorAll('.modes button'));
+      const clock = document.getElementById('clock');
+      const progress = document.getElementById('progress-fill');
+      const toggle = document.getElementById('toggle');
+      const doneEl = document.getElementById('done');
+      let duration = 25 * 60;
+      let remaining = duration;
+      let timer = null;
+
+      const readDone = () => {
+        try {
+          const saved = Number(localStorage.getItem(storageKey));
+          return Number.isFinite(saved) && saved > 0 ? Math.floor(saved) : 0;
+        } catch {
+          return 0;
+        }
+      };
+      const saveDone = (value) => {
+        try { localStorage.setItem(storageKey, String(value)); } catch { /* storage unavailable */ }
+      };
+      let done = readDone();
+
+      const draw = () => {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        clock.textContent = m + ':' + s;
+        progress.style.width = (duration > 0 ? (remaining / duration) * 100 : 0) + '%';
+        toggle.setAttribute('aria-pressed', String(timer !== null));
+        document.title = timer !== null
+          ? m + ':' + s + ' · FocusSprintDeck'
+          : 'FocusSprintDeck — Distraction-free Sprint Timer';
+      };
+      const stop = () => {
+        if (timer !== null) { clearInterval(timer); timer = null; }
+        toggle.textContent = 'Start';
+        toggle.setAttribute('aria-pressed', 'false');
+        draw();
+      };
+      const reset = () => {
         stop();
-        duration = Number(btn.dataset.mins) * 60;
         remaining = duration;
         draw();
       };
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') { e.preventDefault(); startOrPause(); }
-      if (e.key.toLowerCase() === 'r') { stop(); remaining = duration; draw(); }
-    });
+      const setMode = (minutes) => {
+        stop();
+        duration = minutes * 60;
+        remaining = duration;
+        modes.forEach((btn) => {
+          const active = Number(btn.dataset.mins) === minutes;
+          btn.classList.remove('active');
+          if (active) btn.classList.add('active');
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        draw();
+      };
+      const startOrPause = () => {
+        if (timer !== null) { stop(); return; }
+        if (remaining === 0) remaining = duration;
+        toggle.textContent = 'Pause';
+        toggle.setAttribute('aria-pressed', 'true');
+        timer = setInterval(() => {
+          if (remaining > 0) {
+            remaining -= 1;
+            draw();
+            if (remaining === 0) {
+              done += 1;
+              saveDone(done);
+              doneEl.textContent = String(done);
+              stop();
+            }
+          }
+        }, 1000);
+        draw();
+      };
+
+      doneEl.textContent = String(done);
+      draw();
+      toggle.onclick = startOrPause;
+      document.getElementById('reset').onclick = reset;
+      modes.forEach((btn) => {
+        btn.onclick = () => setMode(Number(btn.dataset.mins));
+      });
+      window.addEventListener('keydown', (e) => {
+        const key = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+        if (e.code === 'Space' || key === ' ') { e.preventDefault(); startOrPause(); }
+        else if (key === 'r') { e.preventDefault(); reset(); }
+        else if (key === '1') setMode(25);
+        else if (key === '2') setMode(5);
+        else if (key === '3') setMode(15);
+      });
+    })();
   </script>
 </body>
 </html>
