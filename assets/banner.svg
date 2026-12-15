@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="FocusSprintDeck banner: distraction-free browser focus timer with zero external assets">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14213d" />
+      <stop offset="0.6" stop-color="#0b1220" />
+      <stop offset="1" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0284c7" />
+      <stop offset="1" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="26" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)" />
+  <circle cx="1110" cy="90" r="260" fill="#38bdf8" opacity="0.05" />
+  <circle cx="120" cy="570" r="220" fill="#0284c7" opacity="0.06" />
+
+  <g transform="translate(96 210)" filter="url(#shadow)">
+    <rect width="128" height="128" rx="28" fill="#111827" stroke="#1f2937" stroke-width="2" />
+    <rect x="50" y="16" width="28" height="8" rx="4" fill="url(#accent)" />
+    <path d="M53 20V27M75 20V27" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+    <circle cx="64" cy="72" r="38" fill="none" stroke="#1e293b" stroke-width="8" />
+    <circle cx="64" cy="72" r="38" fill="none" stroke="url(#accent)" stroke-width="8"
+            stroke-dasharray="179 239" stroke-linecap="round" transform="rotate(-90 64 72)" />
+    <path d="M64 72V48M64 72l16 10" fill="none" stroke="#f8fafc" stroke-width="6"
+          stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="64" cy="72" r="4" fill="#38bdf8" />
+  </g>
+
+  <text x="264" y="272" font-family="system-ui, -apple-system, sans-serif" font-size="68"
+        font-weight="700" letter-spacing="-1" fill="#f8fafc">FocusSprintDeck</text>
+  <text x="268" y="326" font-family="system-ui, -apple-system, sans-serif" font-size="25"
+        fill="#94a3b8">Distraction-free Pomodoro &amp; deep-work sprint timer</text>
+  <text x="268" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="19"
+        fill="#64748b">One HTML file · Zero dependencies · Instant keyboard control · Local stats</text>
+
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">
+    <rect x="268" y="410" width="150" height="38" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="343" y="435" text-anchor="middle" fill="#e2e8f0">Space Start/Pause</text>
+    <rect x="430" y="410" width="106" height="38" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="483" y="435" text-anchor="middle" fill="#e2e8f0">R Reset</text>
+    <rect x="548" y="410" width="124" height="38" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="610" y="435" text-anchor="middle" fill="#e2e8f0">1 2 3 Modes</text>
+    <rect x="684" y="410" width="132" height="38" rx="8" fill="#0284c7" stroke="#38bdf8" />
+    <text x="750" y="435" text-anchor="middle" fill="#ffffff">MIT License</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="900" y="180" width="290" height="280" rx="20" fill="#111827" stroke="#1f2937" stroke-width="2" />
+  </g>
+  <text x="1045" y="228" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-size="12" font-weight="600" letter-spacing="2" fill="#94a3b8">FOCUS 25M</text>
+  <text x="1045" y="312" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-size="58" font-weight="700" fill="#f8fafc">25:00</text>
+  <rect x="930" y="336" width="230" height="6" rx="3" fill="#1e293b" />
+  <rect x="930" y="336" width="230" height="6" rx="3" fill="url(#accent)" />
+  <rect x="962" y="366" width="82" height="34" rx="8" fill="#38bdf8" />
+  <text x="1003" y="388" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-size="13" font-weight="700" fill="#090d16">Start</text>
+  <rect x="1056" y="366" width="82" height="34" rx="8" fill="#1e293b" />
+  <text x="1097" y="388" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-size="13" font-weight="600" fill="#e2e8f0">Reset</text>
+  <text x="1045" y="432" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-size="12" fill="#94a3b8">Completed sprints: 12</text>
+</svg>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
@@ -237,4 +237,55 @@ test('index.html keeps the zero-dependency single-file contract', () => {
   assert.equal(html.includes('data:image/svg+xml'), true);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /role="timer"/);
+  assert.match(html, /:focus-visible/);
+  assert.match(html, /prefers-reduced-motion/);
+});
+
+test('README follows the showcase style and references only local assets', () => {
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  assert.match(readme, /^<div align="center">/);
+  assert.match(readme, /img\.shields\.io/);
+  assert.match(readme, /^## Quick Start$/m);
+  assert.match(readme, /^## Features$/m);
+  assert.match(readme, /^## Layout & Architecture$/m);
+  assert.match(readme, /^## Testing$/m);
+  assert.match(readme, /^## License$/m);
+  for (const file of ['assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg', 'LICENSE', 'CHANGELOG.md']) {
+    assert.ok(readme.includes(file), `README should reference ${file}`);
+    assert.ok(existsSync(join(root, file)), `referenced file ${file} must exist`);
+  }
+  const remoteImages = [...readme.matchAll(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/gi)]
+    .map((m) => m[1])
+    .filter((url) => !url.startsWith('https://img.shields.io/'));
+  assert.deepEqual(remoteImages, [], 'README must embed only local images plus shields.io badges');
+  assert.equal(/https?:\/\/[^"'\s)]+\.(png|jpe?g|gif|webp)/i.test(readme), false);
+});
+
+test('LICENSE and CHANGELOG use consistent metadata and 2026 dates', () => {
+  const license = readFileSync(join(root, 'LICENSE'), 'utf8');
+  const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+
+  assert.match(license, /^MIT License$/m);
+  assert.match(license, /Copyright \(c\) 2026 saimenref/);
+  assert.equal(pkg.name, 'focus-sprint-deck');
+  assert.equal(pkg.version, '1.0.0');
+  assert.equal(pkg.license, 'MIT');
+  assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
+  assert.equal(Object.keys(pkg.devDependencies ?? {}).length, 0);
+  assert.match(changelog, /^# Changelog$/m);
+  assert.match(changelog, /## \[1\.0\.0\] - 2026-12-14/);
+  assert.match(changelog, /## \[Unreleased\]/);
+  assert.equal(/\b20(?!26)\d{2}\b/.test(license + changelog), false, 'years must match the current year');
+});
+
+test('all SVG assets are valid XML with viewBox and no remote references', () => {
+  for (const file of ['assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg']) {
+    const svg = readFileSync(join(root, file), 'utf8');
+    assert.match(svg, /^<svg\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.match(svg, /viewBox="[\d\s-]+"/);
+    assert.match(svg, /<\/svg>\s*$/);
+    assert.equal(/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(svg), false, `${file} has a remote reference`);
+    assert.equal(/<script|onload=/i.test(svg), false, `${file} must be static vector art`);
+  }
 });

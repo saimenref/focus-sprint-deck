@@ -5,6 +5,16 @@ All notable changes to FocusSprintDeck are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Showcase-style `README.md` with shields.io badges, table of contents, keyboard legend, layout/architecture overview, testing guide, and privacy notes.
+- Vector showcase banner (`assets/banner.svg`) for the README header.
+- Automated checks in `test/app.test.mjs` covering documentation, MIT license, changelog, and SVG asset integrity alongside the app logic.
+
+### Changed
+- Added explicit `:focus-visible` outlines and a `prefers-reduced-motion` rule in `index.html` for keyboard and motion accessibility.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
