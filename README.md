@@ -1,31 +1,44 @@
-# FocusSprintDeck
-
-<p align="center">
-  <img src="assets/logo.svg" alt="FocusSprintDeck logo" width="96" height="96" />
-</p>
-
-<h3 align="center">Distraction-free browser focus timer with zero external assets and instant keyboard control.</h3>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0284c7?style=flat-square" alt="Version 1.0.0" />
-  <img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License" />
-  <img src="https://img.shields.io/badge/HTML5-single%20file-E34F26?style=flat-square" alt="HTML5 single file" />
-  <img src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square" alt="Zero dependencies" />
-  <img src="https://img.shields.io/badge/tests-node%20--test-38bdf8?style=flat-square" alt="Node test runner" />
-  <img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square" alt="PRs welcome" />
-</p>
+<div align="center">
+  <img src="assets/banner.svg" alt="FocusSprintDeck banner" width="100%" />
+  <img src="assets/logo.svg" alt="FocusSprintDeck logo" width="104" height="104" />
+  <h1>FocusSprintDeck</h1>
+  <p><strong>Distraction-free browser focus timer with zero external assets and instant keyboard control.</strong></p>
+  <p>
+    <a href="https://img.shields.io/badge/version-1.0.0-0284c7?style=for-the-badge"><img src="https://img.shields.io/badge/version-1.0.0-0284c7?style=for-the-badge" alt="Version 1.0.0" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/HTML5-single%20file-E34F26?style=for-the-badge" alt="Single HTML5 file" />
+    <img src="https://img.shields.io/badge/dependencies-0-brightgreen?style=for-the-badge" alt="Zero dependencies" />
+    <img src="https://img.shields.io/badge/offline-ready-0ea5e9?style=for-the-badge" alt="Offline ready" />
+    <img src="https://img.shields.io/badge/tests-node%20--test-38bdf8?style=for-the-badge" alt="Node test runner" />
+    <img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=for-the-badge" alt="PRs welcome" />
+  </p>
+</div>
 
 ---
+
+A calm Pomodoro & deep-work sprint timer that lives in **one HTML file**. No accounts, no trackers, no CDN requests, no build step — open it, press <kbd>Space</kbd>, and get to work.
 
 ## Preview
 
 ![FocusSprintDeck interface preview](assets/preview.svg)
 
-One HTML file, one calm panel, no accounts, no trackers, no CDN requests. Open it and start a sprint.
+<details>
+<summary>Table of contents</summary>
+
+- [Quick Start](#quick-start)
+- [Features](#features)
+- [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Layout & Architecture](#layout--architecture)
+- [Testing](#testing)
+- [Privacy & Offline Use](#privacy--offline-use)
+- [Contributing](#contributing)
+- [License](#license)
+
+</details>
 
 ## Quick Start
 
-No install, build step, or package manager required — the app is a single self-contained file.
+No installation, bundler, or package manager is required.
 
 ```bash
 # Option 1: open directly in your browser

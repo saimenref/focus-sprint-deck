@@ -31,4 +31,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added accessible labels, `aria-live` timer announcements, `aria-pressed` state, and keyboard hint legend.
 - Hardened `localStorage` access for private-browsing environments and guarded against duplicate intervals.
 
+[Unreleased]: https://github.com/saimenref/focus-sprint-deck/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/saimenref/focus-sprint-deck/releases/tag/v1.0.0
