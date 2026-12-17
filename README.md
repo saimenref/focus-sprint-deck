@@ -41,7 +41,7 @@ A calm Pomodoro & deep-work sprint timer that lives in **one HTML file**. No acc
 No installation, bundler, or package manager is required.
 
 ```bash
-# Option 1: open directly in your browser
+# Option 1: open directly in your browser (works from file://)
 open index.html            # macOS
 xdg-open index.html        # Linux
 start index.html           # Windows
@@ -51,23 +51,23 @@ python3 -m http.server 8080
 # then visit http://localhost:8080
 ```
 
-Run the test suite (Node.js 18+):
+To run the unit test suite (Node.js 18+):
 
 ```bash
-node --test test/*.test.mjs
-# or
 npm test
+# equivalent to: node --test test/*.test.mjs
 ```
 
 ## Features
 
-- **Pomodoro presets** — Focus (25 min), Break (5 min), and Long Break (15 min) with one click or a single number key.
-- **Instant keyboard control** — `Space` starts/pauses, `R` resets, `1`/`2`/`3` switch modes without touching the mouse.
-- **Always-on awareness** — the browser tab title mirrors the remaining time and the panel shows a smooth progress bar.
-- **Local session stats** — completed sprints persist in `localStorage` under `fsd_done`; nothing leaves your device.
-- **Accessible by default** — `role="timer"` with `aria-live`, `aria-pressed` state on toggles, visible focus states, and readable contrast.
-- **Zero external assets** — inline CSS, inline JS, inline SVG favicon, system font stack; works offline and from `file://`.
-- **Resilient storage** — gracefully degrades when `localStorage` is disabled in private browsing.
+- **Pomodoro presets** — Focus (25 min), Break (5 min), and Long Break (15 min), switchable with one click or one key.
+- **Instant keyboard control** — <kbd>Space</kbd> starts/pauses, <kbd>R</kbd> resets, and <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pick a mode without touching the mouse.
+- **Always-on awareness** — the browser tab title mirrors the remaining time while running, and a smooth progress bar shows how much of the sprint is left.
+- **Local session stats** — completed sprints are counted and persisted in `localStorage` under `fsd_done`; nothing leaves your device.
+- **Accessible by default** — `role="timer"` with `aria-live="polite"`, `aria-pressed` on stateful buttons, a labelled mode group, visible focus rings, and reduced-motion support.
+- **Zero external assets** — inline CSS, inline JS, inline SVG favicon, and a system font stack; works offline and from `file://`.
+- **Resilient storage** — gracefully degrades in private-browsing contexts where `localStorage` throws.
+- **No interval leaks** — switching modes, resetting, or pausing always clears the active `setInterval` handle first.
 
 ## Keyboard Shortcuts
 
