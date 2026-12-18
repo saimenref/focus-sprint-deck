@@ -73,11 +73,11 @@ npm test
 
 | Key | Action |
 | --- | --- |
-| `Space` | Start / Pause the current sprint |
-| `R` | Reset the current mode to full duration |
-| `1` | Focus mode (25 min) |
-| `2` | Break mode (5 min) |
-| `3` | Long Break mode (15 min) |
+| <kbd>Space</kbd> | Start / Pause the current sprint |
+| <kbd>R</kbd> | Reset the current mode to its full duration |
+| <kbd>1</kbd> | Focus mode (25 min) |
+| <kbd>2</kbd> | Break mode (5 min) |
+| <kbd>3</kbd> | Long Break mode (15 min) |
 
 ## Layout & Architecture
 
@@ -85,13 +85,14 @@ npm test
 focus-sprint-deck/
 ├── index.html            # Entire application: markup, CSS, state machine (no imports)
 ├── assets/
+│   ├── banner.svg        # Vector showcase banner used in README
 │   ├── logo.svg          # Vector mark used in docs
 │   └── preview.svg       # Vector UI preview used in docs
 ├── test/
-│   └── app.test.mjs      # Unit tests for the shipped inline script
+│   └── app.test.mjs      # Unit tests for the shipped inline script and docs contract
 ├── CHANGELOG.md          # Release notes
 ├── LICENSE               # MIT
-├── package.json          # Test script & metadata (no dependencies)
+├── package.json          # Test script & metadata (zero dependencies)
 └── README.md             # You are here
 ```
 
@@ -99,7 +100,7 @@ The UI is a single `<main class="panel">` with three logical regions:
 
 1. **Mode deck** — buttons carrying `data-mins` that select the duration.
 2. **Clock & progress** — `#clock` (`MM:SS`), `#progress-fill`, plus a dynamic `document.title`.
-3. **Controls & stats** — `#toggle`, `#reset`, `#done`, and a keyboard legend.
+3. **Controls & stats** — `#toggle`, `#reset`, `#done`, and a keyboard hint legend.
 
 State is intentionally minimal: `duration`, `remaining`, `timer` (the `setInterval` handle), and `done`. A single `draw()` function renders the clock, progress bar, and tab title; `stop()` clears the interval and resets button state before any mode change or reset. On reaching `00:00`, the timer stops, increments the persisted sprint count exactly once, and auto-reloads the remaining time on the next start.
 
