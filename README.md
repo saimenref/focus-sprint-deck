@@ -102,11 +102,11 @@ The UI is a single `<main class="panel">` with three logical regions:
 2. **Clock & progress** — `#clock` (`MM:SS`), `#progress-fill`, plus a dynamic `document.title`.
 3. **Controls & stats** — `#toggle`, `#reset`, `#done`, and a keyboard hint legend.
 
-State is intentionally minimal: `duration`, `remaining`, `timer` (the `setInterval` handle), and `done`. A single `draw()` function renders the clock, progress bar, and tab title; `stop()` clears the interval and resets button state before any mode change or reset. On reaching `00:00`, the timer stops, increments the persisted sprint count exactly once, and auto-reloads the remaining time on the next start.
+State is intentionally minimal: `duration`, `remaining`, `timer` (the `setInterval` handle), and `done`. A single `draw()` function renders the clock, progress bar, toggle state, and tab title; `stop()` clears the interval before any mode change, reset, or pause. When the countdown reaches `00:00`, the timer stops, increments the persisted sprint count exactly once, and reloads the full duration on the next start.
 
 ## Testing
 
-Because there is no build step, the test harness loads `index.html`, extracts its inline `<script>`, and runs it in a `vm` sandbox with a minimal DOM, fake `setInterval`, and in-memory `localStorage`. Tests therefore exercise the exact code shipped to browsers rather than a duplicate copy.
+Because there is no build step, the test harness reads `index.html`, extracts its inline `<script>`, and runs it in a `vm` sandbox with a minimal DOM, fake `setInterval`, and in-memory `localStorage`. Tests therefore exercise the exact code shipped to browsers rather than a duplicate copy, and also check the documentation and vector-asset contract.
 
 Covered behaviors:
 
@@ -114,11 +114,16 @@ Covered behaviors:
 - Start, tick, pause, resume, and reset without leaking intervals.
 - Sprint completion, one-time count increment, and `localStorage` persistence.
 - Mode switching via button clicks and `1`/`2`/`3` keys, including `aria-pressed` and active state.
-- `Space` / `R` keyboard shortcuts, tab-title updates, and storage-failure tolerance.
+- <kbd>Space</kbd> / <kbd>R</kbd> keyboard shortcuts, tab-title updates, and storage-failure tolerance.
+- Single-file, zero-external-request contract, accessibility attributes, and valid README/LICENSE/CHANGELOG/assets.
 
 ```bash
 npm test
 ```
+
+## Privacy & Offline Use
+
+FocusSprintDeck makes **no network requests** when running. It stores only a single integer — your completed sprint count — in your browser's `localStorage`. There are no cookies, analytics, telemetry, remote fonts, or external scripts, so the app works identically with Wi-Fi turned off.
 
 ## Contributing
 
