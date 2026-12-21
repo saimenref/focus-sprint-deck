@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-label="FocusSprintDeck keyboard shortcuts: Space start or pause, R reset, 1 2 3 switch modes">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111827" />
+      <stop offset="1" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0284c7" />
+      <stop offset="1" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="280" rx="20" fill="url(#canvas)" stroke="#1f2937" stroke-width="2" />
+  <text x="450" y="48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
+        font-size="14" font-weight="700" letter-spacing="2.5" fill="#94a3b8">KEYBOARD SHORTCUTS</text>
+
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="48" y="82" width="252" height="112" rx="14" fill="#0f172a" stroke="#334155" />
+    <rect x="148" y="102" width="52" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    <text x="174" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">Space</text>
+    <text x="174" y="170" text-anchor="middle" font-size="14" font-weight="600" fill="#e2e8f0">Start / Pause</text>
+
+    <rect x="324" y="82" width="252" height="112" rx="14" fill="#0f172a" stroke="#334155" />
+    <rect x="424" y="102" width="52" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    <text x="450" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">R</text>
+    <text x="450" y="170" text-anchor="middle" font-size="14" font-weight="600" fill="#e2e8f0">Reset timer</text>
+
+    <rect x="600" y="82" width="252" height="112" rx="14" fill="#0f172a" stroke="#334155" />
+    <g>
+      <rect x="645" y="102" width="40" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <rect x="693" y="102" width="40" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <rect x="741" y="102" width="40" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+      <text x="665" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">1</text>
+      <text x="713" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">2</text>
+      <text x="761" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">3</text>
+    </g>
+    <text x="726" y="170" text-anchor="middle" font-size="14" font-weight="600" fill="#e2e8f0">Focus / Break / Long</text>
+  </g>
+
+  <rect x="48" y="218" width="804" height="34" rx="8" fill="#0b1220" />
+  <rect x="48" y="218" width="4" height="34" rx="2" fill="url(#accent)" />
+  <text x="70" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#94a3b8">
+    Modifier combinations (Ctrl / Alt / Cmd) are ignored so browser shortcuts keep working.
+  </text>
+</svg>

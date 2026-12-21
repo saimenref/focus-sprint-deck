@@ -104,8 +104,8 @@ function createHarness({ storedDone = null, storageThrows = false } = {}) {
       active[0]();
     }
   };
-  const key = (code, name) => {
-    const event = { code, key: name, preventDefault() { this.defaultPrevented = true; } };
+  const key = (code, name, modifiers = {}) => {
+    const event = { code, key: name, ...modifiers, preventDefault() { this.defaultPrevented = true; } };
     for (const fn of listeners) fn(event);
     return event;
   };
