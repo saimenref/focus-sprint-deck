@@ -210,6 +210,19 @@ test('Space and R keyboard shortcuts work and prevent default browser behavior',
   assert.equal(h.toggle.textContent, 'Start');
 });
 
+test('modified key events are ignored so browser shortcuts remain usable', () => {
+  const h = createHarness();
+  for (const modifiers of [{ ctrlKey: true }, { altKey: true }, { metaKey: true }]) {
+    const space = h.key('Space', ' ', modifiers);
+    assert.equal(space.defaultPrevented, undefined);
+    assert.equal(h.toggle.textContent, 'Start');
+    h.key('KeyR', 'r', modifiers);
+    h.key('Digit2', '2', modifiers);
+    assert.equal(h.clock.textContent, '25:00');
+    assert.equal(h.intervals.size, 0);
+  }
+});
+
 test('switching mode while running stops the previous timer', () => {
   const h = createHarness();
   h.toggle.onclick();
@@ -239,6 +252,7 @@ test('index.html keeps the zero-dependency single-file contract', () => {
   assert.match(html, /role="timer"/);
   assert.match(html, /:focus-visible/);
   assert.match(html, /prefers-reduced-motion/);
+  assert.match(html, /name="color-scheme"/);
 });
 
 test('README follows the showcase style and references only local assets', () => {
@@ -250,10 +264,14 @@ test('README follows the showcase style and references only local assets', () =>
   assert.match(readme, /^## Layout & Architecture$/m);
   assert.match(readme, /^## Testing$/m);
   assert.match(readme, /^## License$/m);
-  for (const file of ['assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg', 'LICENSE', 'CHANGELOG.md']) {
+  for (const file of [
+    'assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg', 'assets/shortcuts.svg',
+    'LICENSE', 'CHANGELOG.md',
+  ]) {
     assert.ok(readme.includes(file), `README should reference ${file}`);
     assert.ok(existsSync(join(root, file)), `referenced file ${file} must exist`);
   }
+  assert.match(readme, /version-1\.1\.0/);
   const remoteImages = [...readme.matchAll(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/gi)]
     .map((m) => m[1])
     .filter((url) => !url.startsWith('https://img.shields.io/'));
@@ -269,18 +287,19 @@ test('LICENSE and CHANGELOG use consistent metadata and 2026 dates', () => {
   assert.match(license, /^MIT License$/m);
   assert.match(license, /Copyright \(c\) 2026 saimenref/);
   assert.equal(pkg.name, 'focus-sprint-deck');
-  assert.equal(pkg.version, '1.0.0');
+  assert.equal(pkg.version, '1.1.0');
   assert.equal(pkg.license, 'MIT');
   assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
   assert.equal(Object.keys(pkg.devDependencies ?? {}).length, 0);
   assert.match(changelog, /^# Changelog$/m);
+  assert.match(changelog, /## \[1\.1\.0\] - 2026-12-25/);
   assert.match(changelog, /## \[1\.0\.0\] - 2026-12-14/);
   assert.match(changelog, /## \[Unreleased\]/);
   assert.equal(/\b20(?!26)\d{2}\b/.test(license + changelog), false, 'years must match the current year');
 });
 
 test('all SVG assets are valid XML with viewBox and no remote references', () => {
-  for (const file of ['assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg']) {
+  for (const file of ['assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg', 'assets/shortcuts.svg']) {
     const svg = readFileSync(join(root, file), 'utf8');
     assert.match(svg, /^<svg\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
     assert.match(svg, /viewBox="[\d\s-]+"/);
