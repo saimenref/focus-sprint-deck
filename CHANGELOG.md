@@ -11,11 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Showcase-style `README.md` with shields.io badges, table of contents, keyboard legend, layout/architecture overview, testing guide, and privacy notes.
-- Vector showcase banner (`assets/banner.svg`) for the README header.
+- Vector showcase banner (`assets/banner.svg`) and keyboard shortcuts reference (`assets/shortcuts.svg`) for the README.
 - Automated checks in `test/app.test.mjs` covering documentation, MIT license, changelog, and SVG asset integrity alongside the app logic.
 
 ### Changed
 - Added explicit `:focus-visible` outlines and a `prefers-reduced-motion` rule in `index.html` for keyboard and motion accessibility.
+- Refined `assets/preview.svg` to match the initial timer state shown on first load.
+- Replaced self-referential badge links in the README with links to the relevant repository sections and documents.
+
+### Fixed
+- Global keyboard shortcuts now ignore events with <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Cmd</kbd> modifiers so browser bindings such as reload remain usable.
 
 ## [1.0.0] - 2026-12-14
 
@@ -33,5 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added accessible labels, `aria-live` timer announcements, `aria-pressed` state, and keyboard hint legend.
 - Hardened `localStorage` access for private-browsing environments and guarded against duplicate intervals.
 
-[Unreleased]: https://github.com/saimenref/focus-sprint-deck/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/saimenref/focus-sprint-deck/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/saimenref/focus-sprint-deck/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/saimenref/focus-sprint-deck/releases/tag/v1.0.0
