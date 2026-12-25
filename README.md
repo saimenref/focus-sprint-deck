@@ -64,10 +64,10 @@ npm test
 ## Features
 
 - **Pomodoro presets** — Focus (25 min), Break (5 min), and Long Break (15 min), switchable with one click or one key.
-- **Instant keyboard control** — <kbd>Space</kbd> starts/pauses, <kbd>R</kbd> resets, and <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pick a mode without touching the mouse.
+- **Instant keyboard control** — <kbd>Space</kbd> starts/pauses, <kbd>R</kbd> resets, and <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pick a mode without touching the mouse. Browser shortcuts with modifiers (<kbd>Ctrl</kbd>/<kbd>Alt</kbd>/<kbd>Cmd</kbd>) are left untouched.
 - **Always-on awareness** — the browser tab title mirrors the remaining time while running, and a smooth progress bar shows how much of the sprint is left.
 - **Local session stats** — completed sprints are counted and persisted in `localStorage` under `fsd_done`; nothing leaves your device.
-- **Accessible by default** — `role="timer"` with `aria-live="polite"`, `aria-pressed` on stateful buttons, a labelled mode group, visible focus rings, and reduced-motion support.
+- **Accessible by default** — `role="timer"` with `aria-live="polite"`, `aria-pressed` on stateful buttons, a labelled mode group, visible `:focus-visible` rings, and `prefers-reduced-motion` support.
 - **Zero external assets** — inline CSS, inline JS, inline SVG favicon, and a system font stack; works offline and from `file://`.
 - **Resilient storage** — gracefully degrades in private-browsing contexts where `localStorage` throws.
 - **No interval leaks** — switching modes, resetting, or pausing always clears the active `setInterval` handle first.
@@ -82,6 +82,8 @@ npm test
 | <kbd>2</kbd> | Break mode (5 min) |
 | <kbd>3</kbd> | Long Break mode (15 min) |
 
+Shortcuts are ignored when <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Cmd</kbd> is held, so browser and OS bindings continue to work normally.
+
 ## Layout & Architecture
 
 ```text
@@ -90,7 +92,8 @@ focus-sprint-deck/
 ├── assets/
 │   ├── banner.svg        # Vector showcase banner used in README
 │   ├── logo.svg          # Vector mark used in docs
-│   └── preview.svg       # Vector UI preview used in docs
+│   ├── preview.svg       # Vector UI preview used in docs
+│   └── shortcuts.svg     # Vector keyboard reference used in docs
 ├── test/
 │   └── app.test.mjs      # Unit tests for the shipped inline script and docs contract
 ├── CHANGELOG.md          # Release notes
@@ -107,6 +110,18 @@ The UI is a single `<main class="panel">` with three logical regions:
 
 State is intentionally minimal: `duration`, `remaining`, `timer` (the `setInterval` handle), and `done`. A single `draw()` function renders the clock, progress bar, toggle state, and tab title; `stop()` clears the interval before any mode change, reset, or pause. When the countdown reaches `00:00`, the timer stops, increments the persisted sprint count exactly once, and reloads the full duration on the next start.
 
+```text
+click / keyboard ──▶ setMode / startOrPause / reset
+                          │
+                          ▼
+                     stop() clears timer
+                          │
+                          ▼
+                  draw() renders UI + title
+                          │
+              1s tick ────┴─── remaining === 0 ──▶ done++ → localStorage
+```
+
 ## Testing
 
 Because there is no build step, the test harness reads `index.html`, extracts its inline `<script>`, and runs it in a `vm` sandbox with a minimal DOM, fake `setInterval`, and in-memory `localStorage`. Tests therefore exercise the exact code shipped to browsers rather than a duplicate copy, and also check the documentation and vector-asset contract.
@@ -118,7 +133,8 @@ Covered behaviors:
 - Sprint completion, one-time count increment, and `localStorage` persistence.
 - Mode switching via button clicks and `1`/`2`/`3` keys, including `aria-pressed` and active state.
 - <kbd>Space</kbd> / <kbd>R</kbd> keyboard shortcuts, tab-title updates, and storage-failure tolerance.
-- Single-file, zero-external-request contract, accessibility attributes, and valid README/LICENSE/CHANGELOG/assets.
+- Modified key events (<kbd>Ctrl</kbd>/<kbd>Alt</kbd>/<kbd>Cmd</kbd>) are ignored so browser shortcuts stay intact.
+- Single-file, zero-external-request contract, accessibility attributes, and valid README/LICENSE/CHANGELOG/SVG assets.
 
 ```bash
 npm test
@@ -131,6 +147,10 @@ FocusSprintDeck makes **no network requests** when running. It stores only a sin
 ## Contributing
 
 Issues and pull requests are welcome. Please keep the app single-file and dependency-free, run `npm test` before submitting, and update `CHANGELOG.md` for user-visible changes.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history and upgrade notes.
 
 ## License
 
