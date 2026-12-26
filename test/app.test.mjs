@@ -258,18 +258,33 @@ test('index.html keeps the zero-dependency single-file contract', () => {
 test('README follows the showcase style and references only local assets', () => {
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
   assert.match(readme, /^<div align="center">/);
+  assert.match(readme, /<img src="\.\/assets\/logo\.svg"[^>]*width="76"/);
+  assert.match(readme, /<img src="\.\/assets\/preview\.svg"[^>]*width="780"/);
+  assert.match(readme, /<h1>FocusSprintDeck<\/h1>/);
   assert.match(readme, /img\.shields\.io/);
+  assert.match(readme, /^> If FocusSprintDeck/m);
+  assert.match(readme, /^## Highlights$/m);
   assert.match(readme, /^## Quick Start$/m);
-  assert.match(readme, /^## Features$/m);
-  assert.match(readme, /^## Layout & Architecture$/m);
-  assert.match(readme, /^## Testing$/m);
+  assert.match(readme, /^## Keyboard Shortcuts$/m);
+  assert.match(readme, /^## Project Structure$/m);
+  assert.match(readme, /^## Development & Testing$/m);
   assert.match(readme, /^## License$/m);
   for (const file of [
-    'assets/banner.svg', 'assets/logo.svg', 'assets/preview.svg', 'assets/shortcuts.svg',
+    './assets/banner.svg', './assets/logo.svg', './assets/preview.svg', './assets/shortcuts.svg',
     'LICENSE', 'CHANGELOG.md',
   ]) {
     assert.ok(readme.includes(file), `README should reference ${file}`);
-    assert.ok(existsSync(join(root, file)), `referenced file ${file} must exist`);
+    assert.ok(existsSync(join(root, file.replace(/^\.\//, ''))), `referenced file ${file} must exist`);
+  }
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  assert.ok(readme.includes(`version-${pkg.version}`), 'README version badge must match package.json');
+  const localImages = [...readme.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map((m) => m[1]);
+  assert.equal(localImages.length, 10);
+  for (const src of localImages) {
+    assert.ok(
+      src.startsWith('./assets/') || src.startsWith('https://img.shields.io/'),
+      `unexpected image source: ${src}`,
+    );
   }
   assert.match(readme, /version-1\.1\.0/);
   const remoteImages = [...readme.matchAll(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/gi)]

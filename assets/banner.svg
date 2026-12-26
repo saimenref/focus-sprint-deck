@@ -63,5 +63,5 @@
   <text x="1097" y="388" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
         font-size="13" font-weight="600" fill="#e2e8f0">Reset</text>
   <text x="1045" y="432" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif"
-        font-size="12" fill="#94a3b8">Completed sprints: 12</text>
+        font-size="12" fill="#94a3b8">Completed sprints: <tspan fill="#f8fafc" font-weight="700">0</tspan></text>
 </svg>
