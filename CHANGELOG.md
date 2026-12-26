@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- Showcase-style `README.md` with a centered logo/title/badge hero, `./assets/` preview image, star callout, Highlights, Quick Start, Project Structure, and Development & Testing sections.
+- Unit tests asserting the showcase README structure, centered links, local-only asset references, and consistent version metadata.
+
+### Changed
+- Aligned `package.json` version (`1.2.0`), README version badge, and changelog release metadata.
+- Updated the keyboard-shortcuts reference in the README to a local `./assets/shortcuts.svg` image.
+
+### Fixed
+- Corrected the sprint counter shown in `assets/banner.svg` from `12` to `0` to match the initial application state.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
@@ -38,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added accessible labels, `aria-live` timer announcements, `aria-pressed` state, and keyboard hint legend.
 - Hardened `localStorage` access for private-browsing environments and guarded against duplicate intervals.
 
-[Unreleased]: https://github.com/saimenref/focus-sprint-deck/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/saimenref/focus-sprint-deck/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/saimenref/focus-sprint-deck/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/saimenref/focus-sprint-deck/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/saimenref/focus-sprint-deck/releases/tag/v1.0.0

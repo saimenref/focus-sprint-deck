@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="FocusSprintDeck banner" width="100%" />
-  <img src="assets/logo.svg" alt="FocusSprintDeck logo" width="104" height="104" />
+  <img src="./assets/banner.svg" alt="FocusSprintDeck banner" width="100%" />
+  <img src="./assets/logo.svg" alt="FocusSprintDeck logo" width="76" height="76" />
   <h1>FocusSprintDeck</h1>
   <p><strong>Distraction-free browser focus timer with zero external assets and instant keyboard control.</strong></p>
   <p>

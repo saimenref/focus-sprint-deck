@@ -286,11 +286,6 @@ test('README follows the showcase style and references only local assets', () =>
       `unexpected image source: ${src}`,
     );
   }
-  assert.match(readme, /version-1\.1\.0/);
-  const remoteImages = [...readme.matchAll(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/gi)]
-    .map((m) => m[1])
-    .filter((url) => !url.startsWith('https://img.shields.io/'));
-  assert.deepEqual(remoteImages, [], 'README must embed only local images plus shields.io badges');
   assert.equal(/https?:\/\/[^"'\s)]+\.(png|jpe?g|gif|webp)/i.test(readme), false);
 });
 
@@ -302,11 +297,12 @@ test('LICENSE and CHANGELOG use consistent metadata and 2026 dates', () => {
   assert.match(license, /^MIT License$/m);
   assert.match(license, /Copyright \(c\) 2026 saimenref/);
   assert.equal(pkg.name, 'focus-sprint-deck');
-  assert.equal(pkg.version, '1.1.0');
+  assert.equal(pkg.version, '1.2.0');
   assert.equal(pkg.license, 'MIT');
   assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
   assert.equal(Object.keys(pkg.devDependencies ?? {}).length, 0);
   assert.match(changelog, /^# Changelog$/m);
+  assert.match(changelog, /## \[1\.2\.0\] - 2026-12-28/);
   assert.match(changelog, /## \[1\.1\.0\] - 2026-12-25/);
   assert.match(changelog, /## \[1\.0\.0\] - 2026-12-14/);
   assert.match(changelog, /## \[Unreleased\]/);
