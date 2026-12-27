@@ -4,38 +4,31 @@
   <h1>FocusSprintDeck</h1>
   <p><strong>Distraction-free browser focus timer with zero external assets and instant keyboard control.</strong></p>
   <p>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.0-0284c7?style=for-the-badge" alt="Version 1.1.0" /></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.0-0284c7?style=for-the-badge" alt="Version 1.2.0" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge" alt="MIT License" /></a>
-    <a href="#layout--architecture"><img src="https://img.shields.io/badge/HTML5-single%20file-E34F26?style=for-the-badge" alt="Single HTML5 file" /></a>
-    <a href="#features"><img src="https://img.shields.io/badge/dependencies-0-brightgreen?style=for-the-badge" alt="Zero dependencies" /></a>
-    <a href="#privacy--offline-use"><img src="https://img.shields.io/badge/offline-ready-0ea5e9?style=for-the-badge" alt="Offline ready" /></a>
-    <a href="#testing"><img src="https://img.shields.io/badge/tests-node%20--test-38bdf8?style=for-the-badge" alt="Node test runner" /></a>
+    <a href="#project-structure"><img src="https://img.shields.io/badge/HTML5-single%20file-E34F26?style=for-the-badge" alt="Single HTML5 file" /></a>
+    <a href="#highlights"><img src="https://img.shields.io/badge/dependencies-0-brightgreen?style=for-the-badge" alt="Zero dependencies" /></a>
+    <a href="#quick-start"><img src="https://img.shields.io/badge/offline-ready-0ea5e9?style=for-the-badge" alt="Offline ready" /></a>
+    <a href="#development--testing"><img src="https://img.shields.io/badge/tests-node%20--test-38bdf8?style=for-the-badge" alt="Node test runner" /></a>
     <a href="#contributing"><img src="https://img.shields.io/badge/PRs-welcome-8b5cf6?style=for-the-badge" alt="PRs welcome" /></a>
+  </p>
+  <img src="./assets/preview.svg" alt="FocusSprintDeck interface preview" width="780" />
+  <p>
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="#highlights">Highlights</a> ·
+    <a href="#keyboard-shortcuts">Shortcuts</a> ·
+    <a href="#project-structure">Structure</a> ·
+    <a href="#development--testing">Testing</a> ·
+    <a href="CHANGELOG.md">Changelog</a> ·
+    <a href="LICENSE">License</a>
   </p>
 </div>
 
----
+> If FocusSprintDeck helps you stay in flow, consider starring the repository — it helps others find a calm, private way to focus.
 
-A calm Pomodoro &amp; deep-work sprint timer that lives in **one HTML file**. No accounts, no trackers, no CDN requests, no build step — open it, press <kbd>Space</kbd>, and get to work.
+FocusSprintDeck is a Pomodoro and deep-work sprint timer that lives in **one HTML file**. No accounts, no trackers, no CDN requests, no build step — open it, press <kbd>Space</kbd>, and get to work. It is designed for long stretches of uninterrupted concentration: the interface stays quiet, the clock stays legible, and everything you need is one keystroke away.
 
-## Preview
-
-![FocusSprintDeck interface preview](assets/preview.svg)
-
-![FocusSprintDeck keyboard shortcuts reference](assets/shortcuts.svg)
-
-<details>
-<summary>Table of contents</summary>
-
-- [Quick Start](#quick-start)
-- [Features](#features)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Layout & Architecture](#layout--architecture)
-- [Testing](#testing)
-- [Privacy & Offline Use](#privacy--offline-use)
-- [Contributing](#contributing)
-- [Changelog](#changelog)
-- [License](#license)
+## Highlights
 
 </details>
 
