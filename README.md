@@ -30,7 +30,14 @@ FocusSprintDeck is a Pomodoro and deep-work sprint timer that lives in **one HTM
 
 ## Highlights
 
-</details>
+- **Pomodoro presets** — Focus (25 min), Break (5 min), and Long Break (15 min), switchable with one click or one key.
+- **Instant keyboard control** — <kbd>Space</kbd> starts/pauses, <kbd>R</kbd> resets, and <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pick a mode without touching the mouse. Modified shortcuts (<kbd>Ctrl</kbd>/<kbd>Alt</kbd>/<kbd>Cmd</kbd>) are left untouched.
+- **Always-on awareness** — the browser tab title mirrors the remaining time while running, and a smooth progress bar shows how much of the sprint is left.
+- **Local session stats** — completed sprints are counted and persisted in `localStorage` under `fsd_done`; nothing leaves your device.
+- **Accessible by default** — `role="timer"` with `aria-live="polite"`, `aria-pressed` on stateful buttons, a labelled mode group, visible `:focus-visible` rings, and `prefers-reduced-motion` support.
+- **Zero external assets** — inline CSS, inline JS, inline SVG favicon, and a system font stack; works offline and from `file://`.
+- **Resilient storage** — gracefully degrades in private-browsing contexts where `localStorage` throws.
+- **No interval leaks** — switching modes, resetting, or pausing always clears the active `setInterval` handle first.
 
 ## Quick Start
 
@@ -54,18 +61,9 @@ npm test
 # equivalent to: node --test test/*.test.mjs
 ```
 
-## Features
-
-- **Pomodoro presets** — Focus (25 min), Break (5 min), and Long Break (15 min), switchable with one click or one key.
-- **Instant keyboard control** — <kbd>Space</kbd> starts/pauses, <kbd>R</kbd> resets, and <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pick a mode without touching the mouse. Browser shortcuts with modifiers (<kbd>Ctrl</kbd>/<kbd>Alt</kbd>/<kbd>Cmd</kbd>) are left untouched.
-- **Always-on awareness** — the browser tab title mirrors the remaining time while running, and a smooth progress bar shows how much of the sprint is left.
-- **Local session stats** — completed sprints are counted and persisted in `localStorage` under `fsd_done`; nothing leaves your device.
-- **Accessible by default** — `role="timer"` with `aria-live="polite"`, `aria-pressed` on stateful buttons, a labelled mode group, visible `:focus-visible` rings, and `prefers-reduced-motion` support.
-- **Zero external assets** — inline CSS, inline JS, inline SVG favicon, and a system font stack; works offline and from `file://`.
-- **Resilient storage** — gracefully degrades in private-browsing contexts where `localStorage` throws.
-- **No interval leaks** — switching modes, resetting, or pausing always clears the active `setInterval` handle first.
-
 ## Keyboard Shortcuts
+
+![FocusSprintDeck keyboard shortcuts reference](./assets/shortcuts.svg)
 
 | Key | Action |
 | --- | --- |
@@ -77,7 +75,7 @@ npm test
 
 Shortcuts are ignored when <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Cmd</kbd> is held, so browser and OS bindings continue to work normally.
 
-## Layout & Architecture
+## Project Structure
 
 ```text
 focus-sprint-deck/
@@ -105,17 +103,17 @@ State is intentionally minimal: `duration`, `remaining`, `timer` (the `setInterv
 
 ```text
 click / keyboard ──▶ setMode / startOrPause / reset
-                          │
-                          ▼
-                     stop() clears timer
-                          │
-                          ▼
-                  draw() renders UI + title
-                          │
-              1s tick ────┴─── remaining === 0 ──▶ done++ → localStorage
+                           │
+                           ▼
+                      stop() clears timer
+                           │
+                           ▼
+                   draw() renders UI + title
+                           │
+               1s tick ────┴─── remaining === 0 ──▶ done++ → localStorage
 ```
 
-## Testing
+## Development & Testing
 
 Because there is no build step, the test harness reads `index.html`, extracts its inline `<script>`, and runs it in a `vm` sandbox with a minimal DOM, fake `setInterval`, and in-memory `localStorage`. Tests therefore exercise the exact code shipped to browsers rather than a duplicate copy, and also check the documentation and vector-asset contract.
 
